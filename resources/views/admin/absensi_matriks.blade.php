@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matriks Rekap Absensi Cepat - Ziyadatul Ilmi</title>
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Aplikasi PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Absen ZI">
+    <link rel="apple-touch-icon" href="/images/icon-512.png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
+
     <style>
         .sticky-col {
             position: sticky;

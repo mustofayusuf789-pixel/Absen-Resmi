@@ -1,0 +1,25 @@
+{
+    "name": "Absensi & Portal Ziyadatul Ilmi",
+    "short_name": "Absen ZI",
+    "description": "Sistem Absensi QR, Matriks Bulanan, dan Portal Akademik Ziyadatul Ilmi",
+    "start_url": "/admin/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#064e3b",
+    "theme_color": "#064e3b",
+    "icons": [
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
