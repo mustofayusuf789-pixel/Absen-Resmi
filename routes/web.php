@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\AbsenQrController;
+use App\Http\Controllers\AbsensiQrController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RaportController;
+use App\Http\Controllers\RekapFotoController;
 use App\Models\Absensi;
 use App\Models\Siswa;
 use App\Models\User;
@@ -10,10 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RekapFotoController;
-/*
 
-Route::get('/admin/absensi/rekap-foto', [RekapFotoController::class, 'index'])->name('admin.absensi.rekap-foto');
+/*
 |--------------------------------------------------------------------------
 | HALAMAN PUBLIK
 |--------------------------------------------------------------------------
@@ -47,7 +46,7 @@ Route::post('/login', function (Request $request) {
     return back()->withErrors([
         'email' => 'Email atau password tidak sesuai.',
     ])->onlyInput('email');
-});
+})->name('login.post');
 
 Route::get('/register', function () {
     return view('register');
@@ -69,7 +68,7 @@ Route::post('/register', function (Request $request) {
     Auth::login($user);
 
     return redirect()->route('admin.dashboard');
-});
+})->name('register.post');
 
 Route::match(['get', 'post'], '/logout', function (Request $request) {
     Auth::logout();
@@ -84,9 +83,9 @@ Route::match(['get', 'post'], '/logout', function (Request $request) {
 | FITUR ABSENSI QR
 |--------------------------------------------------------------------------
 */
-Route::get('/absen/scan', [AbsenQrController::class, 'scan'])->name('absen.scan');
-Route::post('/absen/scan/proses', [AbsenQrController::class, 'prosesScan'])->name('absen.scan.proses');
-Route::get('/absen/kartu', [AbsenQrController::class, 'kartu'])->name('absen.kartu');
+Route::get('/absen/scan', [AbsensiQrController::class, 'scan'])->name('absen.scan');
+Route::post('/absen/scan/proses', [AbsensiQrController::class, 'prosesScan'])->name('absen.scan.store');
+Route::get('/absen/kartu', [AbsensiQrController::class, 'kartu'])->name('absen.kartu');
 
 /*
 |--------------------------------------------------------------------------
@@ -99,10 +98,11 @@ Route::get('/admin/dashboard', [HomeController::class, 'adminDashboard'])->name(
 Route::post('/admin/ppdb/{id}/status', [HomeController::class, 'updatePpdbStatus'])->name('admin.ppdb.status');
 Route::delete('/admin/ppdb/{id}', [HomeController::class, 'deletePpdb'])->name('admin.ppdb.delete');
 
-// Input Absensi Manual (Dropdown Bertingkat) & Export/Reset
+// Input Absensi Manual (Dropdown Bertingkat), Export/Reset & Rekap Foto 80%
 Route::post('/admin/absensi/store', [HomeController::class, 'storeAbsensi'])->name('admin.absensi.store');
 Route::get('/admin/absensi/export', [HomeController::class, 'exportAbsensi'])->name('admin.absensi.export');
 Route::post('/admin/absensi/reset', [HomeController::class, 'resetAbsensi'])->name('admin.absensi.reset');
+Route::get('/admin/absensi/rekap-foto', [RekapFotoController::class, 'index'])->name('admin.absensi.rekap-foto');
 
 // Matriks Absensi Bulanan (Input Cepat 1 Bulan Sekaligus)
 Route::get('/admin/absensi/matriks', function (Request $request) {

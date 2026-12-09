@@ -66,14 +66,14 @@
         <!-- Baris 1: Input Kehadiran & Export Nilai -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-            <!-- Card Kiri: Input Kehadiran Santri + Fitur QR & Matriks -->
+            <!-- Card Kiri: Input Kehadiran Santri + Fitur QR, Matriks & Rekap Foto 80% -->
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col justify-between">
                 <div>
                     <h2 class="text-base font-bold text-gray-800 mb-4 flex items-center gap-2">
                         📅 Input Kehadiran Santri
                     </h2>
 
-                    <!-- Tombol Cepat Fitur Absensi QR & Matriks -->
+                    <!-- Tombol Cepat Fitur Absensi QR, Matriks & Rekap Foto -->
                     <div class="grid grid-cols-2 gap-2.5 mb-5 p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
                         <a href="{{ route('absen.scan') }}" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-lg text-center shadow-sm transition">
                             📷 Buka Scanner QR
@@ -83,6 +83,9 @@
                         </a>
                         <a href="{{ route('admin.absensi.matriks') }}" class="col-span-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold py-2.5 px-3 rounded-lg text-center shadow-sm transition">
                             📋 Input Rekap Absensi Cepat per Bulan (Matriks 4 Bulan)
+                        </a>
+                        <a href="{{ route('admin.absensi.rekap-foto') }}" class="col-span-2 bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold py-2.5 px-3 rounded-lg text-center shadow-sm transition">
+                            📸 Upload Foto Rekapan (Hitung Ulang Syarat 80%)
                         </a>
                     </div>
 
