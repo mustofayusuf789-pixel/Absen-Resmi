@@ -10,8 +10,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\RekapFotoController;
 /*
+
+Route::get('/admin/absensi/rekap-foto', [RekapFotoController::class, 'index'])->name('admin.absensi.rekap-foto');
 |--------------------------------------------------------------------------
 | HALAMAN PUBLIK
 |--------------------------------------------------------------------------
